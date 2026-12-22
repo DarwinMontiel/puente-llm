@@ -15,8 +15,8 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from puente_llm import AllProvidersFailedError
-from puente_llm.config import build_gateway
+from relevo_llm import AllProvidersFailedError
+from relevo_llm.config import build_gateway
 
 ETIQUETAS = {
     "promesa_de_pago": "el cliente se compromete a pagar o acepta un acuerdo",

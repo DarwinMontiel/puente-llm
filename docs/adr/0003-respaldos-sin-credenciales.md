@@ -22,4 +22,4 @@ local.
 
 - Quien solo tiene Ollama usa el modo por defecto sin configurar nada más.
 - Una configuración incompleta de la nube no pasa desapercibida: queda en el log (visible con
-  `puente -v`) y, si la nube es el proveedor principal, se reporta como error.
+  `relevo -v`) y, si la nube es el proveedor principal, se reporta como error.

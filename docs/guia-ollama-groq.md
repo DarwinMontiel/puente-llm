@@ -1,7 +1,7 @@
 # Guía: LLM locales con Ollama y en la nube con Groq
 
 Notas de laboratorio de la asignatura *Sistemas Inteligentes* (2024), reorganizadas. Explican
-las dos APIs que `puente-llm` envuelve.
+las dos APIs que `relevo-llm` envuelve.
 
 ## 1. Ollama (modelos locales)
 
@@ -37,7 +37,7 @@ métricas (`eval_count`, `total_duration`…). El archivo
 es una captura real de esa salida y se usa en las pruebas del parser.
 
 > **Lección del laboratorio:** `tinyllama` respondió que el cielo es azul "por el cromo en sus
-> pigmentos". Los modelos muy pequeños alucinan con facilidad; por eso existe `puente compara`,
+> pigmentos". Los modelos muy pequeños alucinan con facilidad; por eso existe `relevo compara`,
 > que envía la misma pregunta a un modelo local y a uno más grande en la nube. En cobranza la
 > lección pesa más: una etiqueta inventada cambia la gestión de un cliente, así que el ejemplo
 > de clasificación acepta solo una lista cerrada y deja lo demás para revisión humana.

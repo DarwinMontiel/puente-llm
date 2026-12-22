@@ -8,13 +8,13 @@ from typing import Protocol
 
 import httpx
 
-from puente_llm.errors import (
+from relevo_llm.errors import (
     AuthenticationError,
     ProviderError,
     ProviderUnavailableError,
     RateLimitedError,
 )
-from puente_llm.types import Completion, Message
+from relevo_llm.types import Completion, Message
 
 
 class Provider(Protocol):

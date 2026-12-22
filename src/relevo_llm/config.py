@@ -7,9 +7,9 @@ import logging
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from puente_llm.gateway import Gateway
-from puente_llm.providers import GroqProvider, OllamaProvider
-from puente_llm.providers.base import Provider
+from relevo_llm.gateway import Gateway
+from relevo_llm.providers import GroqProvider, OllamaProvider
+from relevo_llm.providers.base import Provider
 
 logger = logging.getLogger(__name__)
 

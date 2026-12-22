@@ -4,7 +4,7 @@ from collections.abc import Iterator, Sequence
 
 import pytest
 
-from puente_llm import (
+from relevo_llm import (
     AllProvidersFailedError,
     AuthenticationError,
     Completion,
@@ -13,7 +13,7 @@ from puente_llm import (
     ProviderUnavailableError,
     RateLimitedError,
 )
-from puente_llm.retry import with_retries
+from relevo_llm.retry import with_retries
 
 
 class FakeProvider:

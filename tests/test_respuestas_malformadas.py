@@ -5,9 +5,9 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from puente_llm.errors import ProviderError
-from puente_llm.providers import GroqProvider, OllamaProvider
-from puente_llm.types import Message
+from relevo_llm.errors import ProviderError
+from relevo_llm.providers import GroqProvider, OllamaProvider
+from relevo_llm.types import Message
 
 MENSAJES = [Message.user("hola")]
 
