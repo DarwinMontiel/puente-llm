@@ -10,7 +10,11 @@ from typing import Any, Self
 import httpx
 
 from puente_llm.errors import AuthenticationError, ProviderError
-from puente_llm.providers.base import raise_for_status, translate_transport_errors
+from puente_llm.providers.base import (
+    malformed_response,
+    raise_for_status,
+    translate_transport_errors,
+)
 from puente_llm.types import Completion, Message
 
 
@@ -22,11 +26,14 @@ def iter_sse_text(lines: Iterable[str]) -> Iterator[str]:
         data = line.removeprefix("data:").strip()
         if data == "[DONE]":
             return
-        chunk: dict[str, Any] = json.loads(data)
+        try:
+            chunk: dict[str, Any] = json.loads(data)
+        except ValueError as error:
+            raise malformed_response("groq", error) from error
         if "error" in chunk:
             # Un error a mitad del stream llega como evento SSE, no como código HTTP.
-            error = chunk["error"]
-            message = error.get("message", error) if isinstance(error, dict) else error
+            detail = chunk["error"]
+            message = detail.get("message", detail) if isinstance(detail, dict) else detail
             raise ProviderError("groq", str(message))
         choices = chunk.get("choices") or []
         if not choices:  # p. ej. el último evento solo con ``usage``
@@ -98,10 +105,14 @@ class GroqProvider:
         except httpx.HTTPError as error:
             raise translate_transport_errors(self.name, error) from error
         raise_for_status(self.name, response)
-        data = response.json()
-        usage = data.get("usage", {})
+        try:
+            data = response.json()
+            text = data["choices"][0]["message"]["content"] or ""
+            usage = data.get("usage") or {}
+        except (KeyError, IndexError, TypeError, AttributeError, ValueError) as error:
+            raise malformed_response(self.name, error) from error
         return Completion(
-            text=data["choices"][0]["message"]["content"],
+            text=text,
             model=data.get("model", payload["model"]),
             provider=self.name,
             latency_ms=round((time.perf_counter() - started) * 1000, 1),

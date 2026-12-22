@@ -10,7 +10,11 @@ from typing import Any, Self
 import httpx
 
 from puente_llm.errors import ProviderError
-from puente_llm.providers.base import raise_for_status, translate_transport_errors
+from puente_llm.providers.base import (
+    malformed_response,
+    raise_for_status,
+    translate_transport_errors,
+)
 from puente_llm.types import Completion, Message
 
 
@@ -23,7 +27,10 @@ def iter_ndjson_text(lines: Iterable[str]) -> Iterator[str]:
     for line in lines:
         if not line.strip():
             continue
-        chunk: dict[str, Any] = json.loads(line)
+        try:
+            chunk: dict[str, Any] = json.loads(line)
+        except ValueError as error:
+            raise malformed_response("ollama", error) from error
         if "error" in chunk:
             raise ProviderError("ollama", str(chunk["error"]))
         text = chunk.get("message", {}).get("content") or chunk.get("response") or ""
@@ -78,9 +85,13 @@ class OllamaProvider:
         except httpx.HTTPError as error:
             raise translate_transport_errors(self.name, error) from error
         raise_for_status(self.name, response)
-        data = response.json()
+        try:
+            data = response.json()
+            text = data["message"]["content"]
+        except (KeyError, TypeError, ValueError) as error:
+            raise malformed_response(self.name, error) from error
         return Completion(
-            text=data["message"]["content"],
+            text=text,
             model=data.get("model", payload["model"]),
             provider=self.name,
             latency_ms=round((time.perf_counter() - started) * 1000, 1),
@@ -107,4 +118,7 @@ class OllamaProvider:
         except httpx.HTTPError as error:
             raise translate_transport_errors(self.name, error) from error
         raise_for_status(self.name, response)
-        return sorted(m["name"] for m in response.json().get("models", []))
+        try:
+            return sorted(m["name"] for m in response.json().get("models") or [])
+        except (KeyError, TypeError, AttributeError, ValueError) as error:
+            raise malformed_response(self.name, error) from error

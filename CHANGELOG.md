@@ -5,7 +5,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+### Agregado
+- Guías de contribución y de seguridad.
+
 ### Corregido
+- Una respuesta HTTP 200 ilegible (HTML de un proxy, JSON incompleto) se informa como
+  `ProviderError` en lugar de un `KeyError` o `JSONDecodeError`.
 - Un evento de error de Groq a mitad del stream (`data: {"error": ...}`) se reporta como
   `ProviderError` en lugar de un `KeyError`; los eventos sin `choices` se ignoran.
 - El ejemplo de línea de comandos del README tenía un `\n` literal en lugar de un salto de línea.
