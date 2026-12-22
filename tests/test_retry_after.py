@@ -5,8 +5,8 @@ from datetime import UTC, datetime
 import httpx
 import pytest
 
-from puente_llm import RateLimitedError
-from puente_llm.providers.base import parse_retry_after, raise_for_status
+from relevo_llm import RateLimitedError
+from relevo_llm.providers.base import parse_retry_after, raise_for_status
 
 NOW = datetime(2026, 10, 21, 7, 28, 0, tzinfo=UTC)
 

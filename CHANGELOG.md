@@ -5,6 +5,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+### Cambiado (incompatible)
+- El proyecto pasa a llamarse **relevo-llm** (antes `puente-llm`): el paquete `puente_llm` ahora es
+  `relevo_llm` y el comando es `relevo`. El comando `puente` sigue funcionando como alias.
+
 ### Agregado
 - Guías de contribución y de seguridad.
 

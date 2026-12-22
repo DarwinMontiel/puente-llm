@@ -1,6 +1,6 @@
 <div align="center">
 
-# puente-llm
+# relevo-llm
 
 **Si el modelo local se cae, la nube toma el relevo.**
 
@@ -8,7 +8,7 @@ Cliente Python y CLI que pone un modelo de lenguaje **local** (Ollama) y uno **e
 detrás de una sola interfaz: streaming, reintentos con backoff y respaldo automático entre
 proveedores.
 
-[![CI](https://github.com/DarwinMontiel/puente-llm/actions/workflows/ci.yml/badge.svg)](https://github.com/DarwinMontiel/puente-llm/actions/workflows/ci.yml)
+[![CI](https://github.com/DarwinMontiel/relevo-llm/actions/workflows/ci.yml/badge.svg)](https://github.com/DarwinMontiel/relevo-llm/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white)
 ![httpx](https://img.shields.io/badge/httpx-s%C3%ADncrono%20%2B%20streaming-1f5082)
 ![Ollama](https://img.shields.io/badge/Ollama-local-000000)
@@ -29,12 +29,12 @@ proveedores.
 > **local** hace el trabajo sin que los datos salgan de la oficina… hasta que el servidor donde
 > corre Ollama se reinicia por una actualización.
 
-Sin un puente, el script de Marta se detiene con un `ConnectError`. Con `puente-llm`, el
+Sin un relevo, el script de Marta se detiene con un `ConnectError`. Con `relevo-llm`, el
 cliente reintenta, y si el modelo local sigue sin responder, pasa a la nube y deja constancia
 (salida ilustrativa; los avisos tienen el formato real del log):
 
 ```text
-$ puente -v pregunta "El cliente promete pagar el viernes 15" \
+$ relevo -v pregunta "El cliente promete pagar el viernes 15" \
     --sistema "Clasifica la nota. Responde solo con una etiqueta: promesa_de_pago, reclamo, renuencia..."
   · [ollama] no se pudo conectar (ConnectError); intento 2 de 2 en 0.5 s
   · [ollama] no se pudo conectar (ConnectError); paso a groq
@@ -49,17 +49,17 @@ cuándo reintentar, cuándo cambiar de proveedor y cuándo **no** ocultar un err
 ## Uso
 
 ```python
-from puente_llm.config import build_gateway
+from relevo_llm.config import build_gateway
 
-with build_gateway(["ollama", "groq"]) as puente:  # local primero, nube de respaldo
-    resumen = puente.complete(
+with build_gateway(["ollama", "groq"]) as relevo:  # local primero, nube de respaldo
+    resumen = relevo.complete(
         "Resume esta gestión: contesta la titular, reconoce dos cuotas en mora y "
         "promete abonar la mitad el día 15.",
         system="Eres analista de cobranza. Responde en español, sin inventar datos.",
     )
     print(resumen.text, resumen.provider, resumen.latency_ms)
 
-    for fragmento in puente.stream("Explica qué es una promesa de pago", model="llama3.2"):
+    for fragmento in relevo.stream("Explica qué es una promesa de pago", model="llama3.2"):
         print(fragmento, end="")
 ```
 
@@ -70,14 +70,14 @@ un aviso en el log, en lugar de impedir el arranque.
 
 ```bash
 pip install -e .
-puente pregunta "¿Qué es una promesa de pago?"           # auto: Ollama → Groq
-puente pregunta "Hola" --proveedor groq --sin-stream     # muestra proveedor, modelo y latencia
-puente -v pregunta "..." --modelo tinyllama              # --detalle: ver reintentos y respaldos
-puente compara "Explica el PAR30 en una frase"           # latencia y tokens de cada proveedor
-puente modelos                                           # modelos descargados en Ollama
+relevo pregunta "¿Qué es una promesa de pago?"           # auto: Ollama → Groq
+relevo pregunta "Hola" --proveedor groq --sin-stream     # muestra proveedor, modelo y latencia
+relevo -v pregunta "..." --modelo tinyllama              # --detalle: ver reintentos y respaldos
+relevo compara "Explica el PAR30 en una frase"           # latencia y tokens de cada proveedor
+relevo modelos                                           # modelos descargados en Ollama
 ```
 
-La ayuda (`puente --help`) está en español. Los nombres anteriores (`ask`, `compare`, `models`)
+La ayuda (`relevo --help`) está en español. Los nombres anteriores (`ask`, `compare`, `models`)
 siguen funcionando como alias ocultos.
 
 ### Configuración
@@ -180,13 +180,13 @@ mismos criterios de producción.
 ## Estructura
 
 ```
-src/puente_llm/
+src/relevo_llm/
 ├── types.py            # Message, Completion
 ├── errors.py           # jerarquía de errores
 ├── retry.py            # backoff exponencial con Retry-After
 ├── gateway.py          # cadena de proveedores con reintentos y respaldo
 ├── config.py           # settings (.env) y fábricas
-├── cli.py              # puente pregunta | compara | modelos
+├── cli.py              # relevo pregunta | compara | modelos
 └── providers/          # ollama.py (NDJSON), groq.py (SSE), base.py
 examples/               # del primer laboratorio al clasificador de gestiones
 docs/                   # guía de Ollama y Groq, decisiones de diseño (ADR)

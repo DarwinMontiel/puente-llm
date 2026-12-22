@@ -7,7 +7,7 @@ import time
 from collections.abc import Callable
 from typing import TypeVar
 
-from puente_llm.errors import ProviderUnavailableError, RateLimitedError
+from relevo_llm.errors import ProviderUnavailableError, RateLimitedError
 
 T = TypeVar("T")
 

@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import pytest
 
-from puente_llm import AuthenticationError, Message
-from puente_llm.config import Settings, build_gateway, build_provider
-from puente_llm.providers import GroqProvider, OllamaProvider
+from relevo_llm import AuthenticationError, Message
+from relevo_llm.config import Settings, build_gateway, build_provider
+from relevo_llm.providers import GroqProvider, OllamaProvider
 
 
 def test_settings_read_environment(monkeypatch: pytest.MonkeyPatch) -> None:

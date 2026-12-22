@@ -9,13 +9,13 @@ from typing import Any, Self
 
 import httpx
 
-from puente_llm.errors import ProviderError
-from puente_llm.providers.base import (
+from relevo_llm.errors import ProviderError
+from relevo_llm.providers.base import (
     malformed_response,
     raise_for_status,
     translate_transport_errors,
 )
-from puente_llm.types import Completion, Message
+from relevo_llm.types import Completion, Message
 
 
 def iter_ndjson_text(lines: Iterable[str]) -> Iterator[str]:

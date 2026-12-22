@@ -5,8 +5,8 @@ import json
 import httpx
 import pytest
 
-from puente_llm import AuthenticationError, Message, ProviderError, RateLimitedError
-from puente_llm.providers.groq import GroqProvider, iter_sse_text
+from relevo_llm import AuthenticationError, Message, ProviderError, RateLimitedError
+from relevo_llm.providers.groq import GroqProvider, iter_sse_text
 
 
 def test_missing_api_key_fails_on_use_without_calling_the_api(make_client) -> None:  # type: ignore[no-untyped-def]

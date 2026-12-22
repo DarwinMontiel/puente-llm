@@ -1,13 +1,13 @@
-"""El mismo objetivo con puente-llm: modelo local primero y Groq como respaldo.
+"""El mismo objetivo con relevo-llm: modelo local primero y Groq como respaldo.
 
-Si Ollama no responde, el puente reintenta y pasa a Groq (si GROQ_API_KEY está definida).
+Si Ollama no responde, el relevo reintenta y pasa a Groq (si GROQ_API_KEY está definida).
 Sin la clave, funciona solo con Ollama.
 Ejecutar: python examples/02_respaldo_local_nube.py
 """
 
 import logging
 
-from puente_llm.config import build_gateway
+from relevo_llm.config import build_gateway
 
 # Muestra los reintentos y los cambios de proveedor.
 logging.basicConfig(level=logging.WARNING, format="  · %(message)s")

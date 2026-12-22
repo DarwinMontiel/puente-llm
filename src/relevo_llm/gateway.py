@@ -7,15 +7,15 @@ from collections.abc import Callable, Iterator, Sequence
 from functools import partial
 from typing import Self, TypeVar
 
-from puente_llm.errors import (
+from relevo_llm.errors import (
     AllProvidersFailedError,
     ProviderError,
     ProviderUnavailableError,
     RateLimitedError,
 )
-from puente_llm.providers.base import Provider
-from puente_llm.retry import with_retries
-from puente_llm.types import Completion, Message
+from relevo_llm.providers.base import Provider
+from relevo_llm.retry import with_retries
+from relevo_llm.types import Completion, Message
 
 FALLBACK_ON = (ProviderUnavailableError, RateLimitedError)
 

@@ -46,5 +46,6 @@ jobs:
         run: |
           python -m venv /tmp/limpio
           /tmp/limpio/bin/pip install dist/*.whl
-          /tmp/limpio/bin/puente --help
-          /tmp/limpio/bin/python -c "import puente_llm; print(puente_llm.__version__)"
+          /tmp/limpio/bin/relevo --help
+          /tmp/limpio/bin/puente --help  # alias de la 2.x
+          /tmp/limpio/bin/python -c "import relevo_llm; print(relevo_llm.__version__)"

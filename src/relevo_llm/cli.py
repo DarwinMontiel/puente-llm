@@ -1,4 +1,4 @@
-"""CLI ``puente``: preguntar a un modelo local o en la nube y comparar proveedores."""
+"""CLI ``relevo``: preguntar a un modelo local o en la nube y comparar proveedores."""
 
 from __future__ import annotations
 
@@ -8,10 +8,10 @@ from typing import Any
 import typer
 from typer.core import TyperCommand, TyperGroup
 
-from puente_llm.config import PROVIDERS, Settings, build_gateway, build_provider
-from puente_llm.errors import AllProvidersFailedError, ProviderError
-from puente_llm.providers import OllamaProvider
-from puente_llm.types import Message
+from relevo_llm.config import PROVIDERS, Settings, build_gateway, build_provider
+from relevo_llm.errors import AllProvidersFailedError, ProviderError
+from relevo_llm.providers import OllamaProvider
+from relevo_llm.types import Message
 
 AYUDA = "Muestra esta ayuda y termina."
 
@@ -61,8 +61,8 @@ class _ComandoEnEspanol(TyperCommand):
 
 
 app = typer.Typer(
-    help="Un puente entre tu modelo local (Ollama) y la nube (Groq): si uno no responde, "
-    "el otro toma el relevo.",
+    help="Tu modelo local (Ollama) y la nube (Groq) en una carrera de relevos: si uno no "
+    "responde, sigue el otro.",
     cls=_GrupoEnEspanol,
     no_args_is_help=True,
     add_completion=False,
@@ -75,7 +75,7 @@ def principal(
         False, "--detalle", "-v", help="Muestra los reintentos y cambios de proveedor."
     ),
 ) -> None:
-    """Un puente entre tu modelo local (Ollama) y la nube (Groq)."""
+    """Tu modelo local (Ollama) y la nube (Groq) en una carrera de relevos."""
     if detalle:
         logging.basicConfig(level=logging.WARNING, format="  · %(message)s")
     else:

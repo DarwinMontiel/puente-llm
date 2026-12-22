@@ -5,7 +5,7 @@ from collections.abc import Iterator, Sequence
 import pytest
 from typer.testing import CliRunner
 
-from puente_llm import (
+from relevo_llm import (
     AuthenticationError,
     Completion,
     Gateway,
