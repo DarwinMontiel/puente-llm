@@ -70,6 +70,11 @@ def parse_retry_after(value: str | None, now: datetime | None = None) -> float |
     return max((moment - now).total_seconds(), 0.0)
 
 
+def malformed_response(provider: str, error: Exception) -> ProviderError:
+    """Respuesta con éxito HTTP pero ilegible (p. ej. el HTML de un proxy)."""
+    return ProviderError(provider, f"respuesta con formato inesperado ({type(error).__name__})")
+
+
 def translate_transport_errors(provider: str, error: httpx.HTTPError) -> ProviderError:
     if isinstance(error, httpx.TimeoutException):
         return ProviderUnavailableError(provider, "tiempo de espera agotado")
